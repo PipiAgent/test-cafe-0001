@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Cafe — Fresh Coffee & Bites in the Heart of Colombo</title>
+  <meta name="description" content="Test Cafe is a cozy neighborhood café in Colombo serving freshly brewed coffee, homemade pastries, and delicious sandwiches. Order via WhatsApp for quick pickup or delivery.">
+  <meta name="keywords" content="cafe Colombo, coffee shop Colombo, best coffee Colombo, pastries Colombo, sandwiches Colombo, Test Cafe, cafe near me Colombo, WhatsApp order cafe, breakfast Colombo, takeaway coffee Colombo">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Test Cafe — Fresh Coffee & Bites in the Heart of Colombo">
+  <meta property="og:description" content="Freshly brewed coffee, homemade pastries, and delicious sandwiches in a warm, welcoming atmosphere. Order via WhatsApp for quick pickup.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_LK">
+  <meta property="og:site_name" content="Test Cafe">
+
+  <!-- Emoji Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#5C3D2E',
+            secondary: '#F5EDE3',
+            accent: '#D4883C',
+            dark: '#3A2519',
+            cream: '#FAF6F1',
+          },
+          fontFamily: {
+            heading: ['Playfair Display', 'Georgia', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Schema.org LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CafeOrCoffeeShop",
+    "name": "Test Cafe",
+    "description": "Test Cafe is a cozy neighborhood café in Colombo serving freshly brewed coffee, homemade pastries, and delicious sandwiches.",
+    "telephone": "+94700000001",
+    "areaServed": "Colombo, Sri Lanka",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+        "opens": "07:30",
+        "closes": "20:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Saturday","Sunday"],
+        "opens": "08:00",
+        "closes": "21:00"
+      }
+    ],
+    "servesCuisine": ["Coffee", "Pastries", "Sandwiches"],
+    "priceRange": "$$",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.7",
+      "reviewCount": "3"
+    }
+  }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .hero-gradient {
+      background: linear-gradient(135deg, #5C3D2E 0%, #3A2519 40%, #5C3D2E 70%, #6B4A3A 100%);
+    }
+    .coffee-pattern {
+      background-image: radial-gradient(circle at 20% 50%, rgba(212,136,60,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(212,136,60,0.06) 0%, transparent 40%),
+                        radial-gradient(circle at 60% 80%, rgba(92,61,46,0.05) 0%, transparent 45%);
+    }
+    .steam {
+      position: absolute;
+      width: 2px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      animation: steam 3s ease-in-out infinite;
+    }
+    @keyframes steam {
+      0% { transform: translateY(0) scaleX(1); opacity: 0; }
+      15% { opacity: 0.5; }
+      50% { transform: translateY(-40px) scaleX(2); opacity: 0.2; }
+      100% { transform: translateY(-80px) scaleX(3); opacity: 0; }
+    }
+    .cup-illustration {
+      position: relative;
+      width: 180px;
+      height: 160px;
+    }
+    .cup-body {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 100px;
+      background: linear-gradient(180deg, #F5EDE3, #E8DDD0);
+      border-radius: 0 0 30px 30px;
+      box-shadow: inset 0 -10px 20px rgba(92,61,46,0.1);
+    }
+    .cup-rim {
+      position: absolute;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      height: 16px;
+      background: linear-gradient(180deg, #FAF6F1, #E8DDD0);
+      border-radius: 50%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .cup-coffee {
+      position: absolute;
+      bottom: 92px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 12px;
+      background: radial-gradient(ellipse, #5C3D2E, #3A2519);
+      border-radius: 50%;
+    }
+    .cup-handle {
+      position: absolute;
+      bottom: 30px;
+      right: 10px;
+      width: 35px;
+      height: 50px;
+      border: 6px solid #E8DDD0;
+      border-left: none;
+      border-radius: 0 25px 25px 0;
+    }
+    .cup-saucer {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 160px;
+      height: 14px;
+      background: linear-gradient(180deg, #E8DDD0, #D4C8BA);
+      border-radius: 50%;
+    }
+    .service-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      background: linear-gradient(135deg, #F5EDE3, #E8DDD0);
+      box-shadow: 0 4px 12px rgba(92,61,46,0.1);
+    }
+    .star { color: #D4883C; }
+    .section-reveal { opacity: 0; transform: translateY(30px); }
+    @media (prefers-reduced-motion: reduce) {
+      .section-reveal { opacity: 1; transform: none; }
+      .steam { animation: none; display: none; }
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    .grain-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      opacity: 0.015;
+      z-index: 9998;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body class="bg-cream font-body text-primary antialiased">
+  <div class="grain-overlay"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="#" class="font-heading text-xl sm:text-2xl font-bold text-primary">
+          Test Cafe
+        </a>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#about" class="text-sm font-medium text-primary/70 hover:text-primary transition-colors">About</a>
+          <a href="#menu" class="text-sm font-medium text-primary/70 hover:text-primary transition-colors">Menu</a>
+          <a href="#testimonials" class="text-sm font-medium text-primary/70 hover:text-primary transition-colors">Reviews</a>
+          <a href="#contact" class="text-sm font-medium text-primary/70 hover:text-primary transition-colors">Contact</a>
+          <a href="https://wa.me/94700000001" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 bg-accent text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-accent/90 transition-all hover:scale-105 shadow-md shadow-accent/20">
+            Order Now
+          </a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-primary" aria-label="Open menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden hidden bg-cream/95 backdrop-blur-md border-t border-primary/10">
+      <div class="px-6 py-4 space-y-3">
+        <a href="#about" class="block text-sm font-medium text-primary/70 hover:text-primary py-2">About</a>
+        <a href="#menu" class="block text-sm font-medium text-primary/70 hover:text-primary py-2">Menu</a>
+        <a href="#testimonials" class="block text-sm font-medium text-primary/70 hover:text-primary py-2">Reviews</a>
+        <a href="#contact" class="block text-sm font-medium text-primary/70 hover:text-primary py-2">Contact</a>
+        <a href="https://wa.me/94700000001" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 bg-accent text-white text-sm font-semibold px-5 py-2.5 rounded-full w-full justify-center mt-2">
+          Order Now
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-gradient relative min-h-screen flex items-center overflow-hidden">
+    <div class="absolute inset-0 coffee-pattern"></div>
+    <!-- Decorative circles -->
+    <div class="absolute top-20 right-10 w-64 h-64 rounded-full bg-accent/5 blur-3xl"></div>
+    <div class="absolute bottom-20 left-10 w-96 h-96 rounded-full bg-secondary/5 blur-3xl"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-32 sm:py-40">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div id="hero-content">
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
+            <span class="w-2 h-2 bg-accent rounded-full animate-pulse"></span>
+            <span class="text-secondary/80 text-sm font-medium">Open Today</span>
+          </div>
+          <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-secondary leading-tight mb-6">
+            Fresh Coffee &<br>
+            <span class="text-accent">Bites</span> in the<br>
+            Heart of Colombo
+          </h1>
+          <p class="text-secondary/70 text-lg sm:text-xl max-w-lg mb-10 leading-relaxed font-light">
+            Freshly baked pastries and handcrafted coffee made daily. Your cozy corner in the city.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="https://wa.me/94700000001" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-3 bg-accent text-white font-semibold px-8 py-4 rounded-full text-lg hover:bg-accent/90 transition-all hover:scale-105 shadow-lg shadow-accent/30 cta-btn">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Order Now via WhatsApp
+            </a>
+            <a href="#menu"
+               class="inline-flex items-center justify-center gap-2 border-2 border-secondary/30 text-secondary font-medium px-8 py-4 rounded-full text-lg hover:bg-secondary/10 transition-all">
+              View Menu
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Coffee Cup Illustration -->
+        <div class="hidden lg:flex justify-center items-center">
+          <div class="cup-illustration scale-150">
+            <div class="steam" style="left:55px; height:30px; animation-delay:0s"></div>
+            <div class="steam" style="left:75px; height:25px; animation-delay:0.8s"></div>
+            <div class="steam" style="left:95px; height:35px; animation-delay:1.6s"></div>
+            <div class="cup-saucer"></div>
+            <div class="cup-body"></div>
+            <div class="cup-handle"></div>
+            <div class="cup-coffee"></div>
+            <div class="cup-rim"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-secondary/40 animate-bounce">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 sm:py-28 bg-cream">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="section-reveal grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <!-- Decorative Visual -->
+        <div class="relative">
+          <div class="aspect-square max-w-md mx-auto rounded-3xl overflow-hidden" style="background: linear-gradient(135deg, #5C3D2E 0%, #3A2519 50%, #6B4A3A 100%);">
+            <div class="w-full h-full flex items-center justify-center relative">
+              <div class="absolute inset-0" style="background: radial-gradient(circle at 30% 40%, rgba(212,136,60,0.2) 0%, transparent 50%), radial-gradient(circle at 70% 70%, rgba(245,237,227,0.1) 0%, transparent 40%);"></div>
+              <div class="text-center relative z-10 p-8">
+                <div class="text-7xl mb-4">☕</div>
+                <p class="font-heading text-secondary text-2xl font-semibold mb-2">Since Day One</p>
+                <p class="text-secondary/60 text-sm">Crafted with love in Colombo</p>
+              </div>
+            </div>
+          </div>
+          <!-- Floating badge -->
+          <div class="absolute -bottom-4 -right-4 sm:bottom-4 sm:right-0 bg-white rounded-2xl p-4 shadow-xl shadow-primary/10">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center text-2xl">🫶</div>
+              <div>
+                <p class="font-semibold text-primary text-sm">Made Fresh</p>
+                <p class="text-primary/50 text-xs">Every Single Day</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- About Content -->
+        <div>
+          <span class="text-accent font-medium text-sm tracking-widest uppercase">About Us</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-primary mt-3 mb-6">
+            A Cozy Corner<br>in the City
+          </h2>
+          <div class="space-y-4 text-primary/70 leading-relaxed">
+            <p>
+              Test Cafe is a cozy neighborhood café nestled in Colombo, serving up freshly brewed coffee, homemade pastries, and delicious sandwiches. Whether you're grabbing a quick morning espresso or settling in for a leisurely lunch, we provide a warm and welcoming atmosphere that keeps you coming back.
+            </p>
+            <p>
+              Our menu is crafted with care, featuring locally sourced ingredients and recipes perfected over time. From flaky croissants and buttery Danish pastries to hearty grilled sandwiches and specialty coffee blends, every item is made to delight.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-6 mt-10">
+            <div class="text-center">
+              <p class="font-heading text-2xl sm:text-3xl font-bold text-accent">100%</p>
+              <p class="text-primary/50 text-xs sm:text-sm mt-1">Fresh Daily</p>
+            </div>
+            <div class="text-center">
+              <p class="font-heading text-2xl sm:text-3xl font-bold text-accent">Local</p>
+              <p class="text-primary/50 text-xs sm:text-sm mt-1">Ingredients</p>
+            </div>
+            <div class="text-center">
+              <p class="font-heading text-2xl sm:text-3xl font-bold text-accent">4.7</p>
+              <p class="text-primary/50 text-xs sm:text-sm mt-1">Star Rating</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services / Menu Section -->
+  <section id="menu" class="py-20 sm:py-28 bg-secondary">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="section-reveal text-center max-w-2xl mx-auto mb-16">
+        <span class="text-accent font-medium text-sm tracking-widest uppercase">Our Menu</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-primary mt-3 mb-4">
+          What We Serve
+        </h2>
+        <p class="text-primary/60 leading-relaxed">
+          From premium coffee to freshly baked pastries — every item is crafted to make your day a little better.
+        </p>
+      </div>
+
+      <div class="section-reveal grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Specialty Coffee -->
+        <div class="bg-cream rounded-2xl p-6 sm:p-8 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 group">
+          <div class="service-icon mb-5 group-hover:scale-110 transition-transform">☕</div>
+          <h3 class="font-heading text-lg font-semibold text-primary mb-3">Specialty Coffee</h3>
+          <p class="text-primary/60 text-sm leading-relaxed">
+            Freshly brewed espresso, cappuccino, latte, Americano, and more — crafted from premium coffee beans
+          </p>
+        </div>
+
+        <!-- Pastries -->
+        <div class="bg-cream rounded-2xl p-6 sm:p-8 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 group">
+          <div class="service-icon mb-5 group-hover:scale-110 transition-transform">🥐</div>
+          <h3 class="font-heading text-lg font-semibold text-primary mb-3">Pastries & Baked Goods</h3>
+          <p class="text-primary/60 text-sm leading-relaxed">
+            Homemade croissants, muffins, Danish pastries, and seasonal baked treats baked fresh daily
+          </p>
+        </div>
+
+        <!-- Sandwiches -->
+        <div class="bg-cream rounded-2xl p-6 sm:p-8 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 group">
+          <div class="service-icon mb-5 group-hover:scale-110 transition-transform">🥪</div>
+          <h3 class="font-heading text-lg font-semibold text-primary mb-3">Sandwiches & Light Meals</h3>
+          <p class="text-primary/60 text-sm leading-relaxed">
+            Hearty grilled sandwiches, wraps, and light bites made with fresh, locally sourced ingredients
+          </p>
+        </div>
+
+        <!-- Takeaway -->
+        <div class="bg-cream rounded-2xl p-6 sm:p-8 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 group">
+          <div class="service-icon mb-5 group-hover:scale-110 transition-transform">🛵</div>
+          <h3 class="font-heading text-lg font-semibold text-primary mb-3">Takeaway & Delivery</h3>
+          <p class="text-primary/60 text-sm leading-relaxed">
+            Call or WhatsApp to place your order for quick pickup or delivery in the Colombo area
+          </p>
+        </div>
+      </div>
+
+      <div class="section-reveal text-center mt-12">
+        <a href="https://wa.me/94700000001" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-3 bg-primary text-secondary font-semibold px-8 py-4 rounded-full text-lg hover:bg-dark transition-all hover:scale-105 shadow-lg shadow-primary/20 cta-btn">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Order via WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="py-20 sm:py-28 bg-cream">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="section-reveal text-center max-w-2xl mx-auto mb-16">
+        <span class="text-accent font-medium text-sm tracking-widest uppercase">Reviews</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-primary mt-3 mb-4">
+          What Our Customers Say
+        </h2>
+        <p class="text-primary/60 leading-relaxed">
+          Don't just take our word for it — hear from the people who start their mornings with us.
+        </p>
+      </div>
+
+      <div class="section-reveal grid md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Testimonial 1 -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg transition-shadow duration-300">
+          <div class="flex gap-1 mb-4">
+            <span class="star text-lg">★</span>
+            <span class="star text-lg">★</span>
+            <span class="star text-lg">★</span>
+            <span class="star text-lg">★</span>
+            <span class="star text-lg">★</span>
+          </div>
+          <p class="text-primary/70 leading-relaxed mb-6 italic">
+            "Best coffee spot in the area! The pastries are always fresh and the staff is super friendly. My go-to place every morning."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center font-heading font-bold text-accent text-sm">NP</div>
+            <div>
+              <p class="font-semibold text-primary text-sm">Nimal P.</p>
+              <p class="text-primary/40 text-xs">Regular Customer</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg transition-shadow duration-300">
+          <div class="flex gap-1 mb-4">
+            <span class="star text-lg">★</span>
+            <span class="star text-lg">★</span>
+            <span class="star text-lg">★</span>
+            <span class="star text-lg">★</span>
+            <span class="star text-lg">★</span>
+          </div>
+          <p class="text-primary/70 leading-relaxed mb-6 italic">
+            "Love the sandwiches here — generous portions and great taste. The WhatsApp ordering makes it so convenient!"
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center font-heading font-bold text-accent text-sm">SR</div>
+            <div>
+              <p class="font-semibold text-primary text-sm">Samanthi R.</p>
+              <p class="text-primary/40 text-xs">Regular Customer</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm hover:shadow-lg transition-shadow duration-300">
+          <div class="flex gap-1 mb-4">
+            <span class="star text-lg">★</span>
+            <span class="star text-lg">★</span>
+            <span class="star text-lg">★</span>
+            <span class="star text-lg">★</span>
+            <span class="text-primary/20 text-lg">★</span>
+          </div>
+          <p class="text-primary/70 leading-relaxed mb-6 italic">
+            "A cozy little café with excellent coffee. Perfect spot to get some work done or meet friends. Highly recommend!"
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center font-heading font-bold text-accent text-sm">KM</div>
+            <div>
+              <p class="font-semibold text-primary text-sm">Kavindu M.</p>
+              <p class="text-primary/40 text-xs">Regular Customer</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 sm:py-28 bg-secondary">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="section-reveal text-center max-w-2xl mx-auto mb-16">
+        <span class="text-accent font-medium text-sm tracking-widest uppercase">Get in Touch</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-bold text-primary mt-3 mb-4">
+          Visit Us or Order Ahead
+        </h2>
+        <p class="text-primary/60 leading-relaxed">
+          Call or WhatsApp us to place your order ahead of time and skip the wait.
+        </p>
+      </div>
+
+      <div class="section-reveal grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        <!-- Phone -->
+        <a href="tel:+94700000001" class="bg-cream rounded-2xl p-6 sm:p-8 text-center hover:shadow-lg transition-all duration-300 group">
+          <div class="w-14 h-14 bg-accent/10 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 group-hover:scale-110 transition-transform">📞</div>
+          <h3 class="font-semibold text-primary mb-2">Call Us</h3>
+          <p class="text-accent font-medium">+94 70 000 0001</p>
+          <p class="text-primary/40 text-sm mt-1">Tap to call</p>
+        </a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/94700000001" target="_blank" rel="noopener noreferrer" class="bg-cream rounded-2xl p-6 sm:p-8 text-center hover:shadow-lg transition-all duration-300 group">
+          <div class="w-14 h-14 bg-green-500/10 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 group-hover:scale-110 transition-transform">💬</div>
+          <h3 class="font-semibold text-primary mb-2">WhatsApp</h3>
+          <p class="text-green-600 font-medium">Chat with Us</p>
+          <p class="text-primary/40 text-sm mt-1">Quick ordering</p>
+        </a>
+
+        <!-- Hours -->
+        <div class="bg-cream rounded-2xl p-6 sm:p-8 text-center sm:col-span-2 lg:col-span-1">
+          <div class="w-14 h-14 bg-accent/10 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4">🕐</div>
+          <h3 class="font-semibold text-primary mb-3">Opening Hours</h3>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between text-primary/70">
+              <span>Mon — Fri</span>
+              <span class="font-medium text-primary">7:30 AM — 8:00 PM</span>
+            </div>
+            <div class="flex justify-between text-primary/70">
+              <span>Sat — Sun</span>
+              <span class="font-medium text-primary">8:00 AM — 9:00 PM</span>
+            </div>
+          </div>
+          <p class="text-primary/40 text-xs mt-3">Hours may vary on public holidays — contact us to confirm</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="hero-gradient py-16 sm:py-20">
+    <div class="section-reveal max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="font-heading text-3xl sm:text-4xl font-bold text-secondary mb-4">
+        Ready to Order?
+      </h2>
+      <p class="text-secondary/70 text-lg mb-8 max-w-xl mx-auto">
+        Skip the queue. Send us a message on WhatsApp and your coffee will be waiting for you.
+      </p>
+      <a href="https://wa.me/94700000001" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-3 bg-accent text-white font-semibold px-10 py-4 rounded-full text-lg hover:bg-accent/90 transition-all hover:scale-105 shadow-lg shadow-accent/30 cta-btn">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Order Now via WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row justify-between items-center gap-6">
+        <div class="text-center sm:text-left">
+          <a href="#" class="font-heading text-xl font-bold text-secondary">Test Cafe</a>
+          <p class="text-secondary/40 text-sm mt-1">Fresh Coffee & Bites in the Heart of Colombo</p>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="#about" class="text-secondary/50 text-sm hover:text-secondary transition-colors">About</a>
+          <a href="#menu" class="text-secondary/50 text-sm hover:text-secondary transition-colors">Menu</a>
+          <a href="#testimonials" class="text-secondary/50 text-sm hover:text-secondary transition-colors">Reviews</a>
+          <a href="#contact" class="text-secondary/50 text-sm hover:text-secondary transition-colors">Contact</a>
+        </div>
+      </div>
+      <div class="border-t border-secondary/10 mt-8 pt-8 text-center">
+        <p class="text-secondary/30 text-sm">&copy; 2025 Test Cafe. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/94700000001" target="_blank" rel="noopener noreferrer"
+     class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg shadow-green-500/30 hover:scale-110 transition-transform hover:bg-green-600"
+     aria-label="Chat on WhatsApp">
+    <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    // Respect reduced motion
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Lenis smooth scroll
+    if (!prefersReducedMotion) {
+      const lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+      function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+
+      // Sync Lenis with GSAP ScrollTrigger
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+
+      // Handle anchor clicks
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = document.querySelector(anchor.getAttribute('href'));
+          if (target) lenis.scrollTo(target, { offset: -80 });
+        });
+      });
+    }
+
+    // GSAP Animations
+    if (!prefersReducedMotion) {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Hero fade-in
+      gsap.from('#hero-content', {
+        opacity: 0, y: 40, duration: 1, ease: 'power3.out', delay: 0.2
+      });
+
+      // Section reveals
+      gsap.utils.toArray('.section-reveal').forEach(el => {
+        gsap.to(el, {
+          opacity: 1, y: 0, duration: 0.8, ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 85%', once: true }
+        });
+      });
+
+      // CTA hover scale
+      document.querySelectorAll('.cta-btn').forEach(btn => {
+        btn.addEventListener('mouseenter', () => gsap.to(btn, { scale: 1.05, duration: 0.2 }));
+        btn.addEventListener('mouseleave', () => gsap.to(btn, { scale: 1, duration: 0.2 }));
+      });
+    } else {
+      // Remove section-reveal class so content is visible
+      document.querySelectorAll('.section-reveal').forEach(el => {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+    }
+
+    // Navbar background on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-cream/95', 'backdrop-blur-md', 'shadow-sm');
+      } else {
+        navbar.classList.remove('bg-cream/95', 'backdrop-blur-md', 'shadow-sm');
+      }
+    });
+
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+  </script>
+</body>
+</html>
